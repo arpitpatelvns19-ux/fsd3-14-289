@@ -1,29 +1,26 @@
-import {useState} from "react";
+import { useEffect, useState } from "react";
+import "../App.css";
 
-const Product = () => {
-    const [product, setPrice] = useState(0);
-    const [loadProduct, setQuantity] = useState(0);
+const Products = () => {
+  const [products, setProducts] = useState([]);
+  const loadProducts = async () => {
     try {
-        const response = await fetch("https://dummyjson.com/products/1");
-        const data = await response.json();
-        setProduct(data);
+      const res = await fetch("https://dummyjson.com/products");
+      const data = await res.json();
+      setProducts(data.Products);
+      console.log(data.Products);
     } catch (error) {
-        console.log("Error fetching product data:", error);
+      console.log("Error:", error);
     }
-    };
-    useEffect(() => {
-        
-        loadProduct();
-    
-    }, []);
+  };
+  useEffect(() => {
+    loadProducts();
+  }, []);
 
-    return (
-        <div>
-            <h2>Product</h2>
-            <p>Price: ${product.toFixed(2)}</p>
-            <p>Quantity: {loadProduct}</p>
-        </div>
-    );
-}
-
-export default Product;
+  return (
+    <>
+      <h1>Total {products.total} Products found </h1>
+    </>
+  );
+};
+export default Products;

@@ -1,15 +1,17 @@
-import Book from "./Book.jsx";
+import Book from "./Book";
 import { books } from "../data.js";
+import React from "react";
 
 function BookList() {
-  return (
-    <>
-      <h1> Book List are : total {books.length} found</h1>
+    return (
+        <>
+            <h1>Book List: Total {books.length} found!</h1>
 
-      {books.map((item) => (
-        <Book {...item} />
-      ))}
-    </>
-  );
+            {books.map((item, index) => (
+                <Book key={index} {...item} />
+            ))}
+        </>
+    );
 }
+
 export default BookList;

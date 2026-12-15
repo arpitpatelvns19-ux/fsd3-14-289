@@ -1,15 +1,20 @@
-export default function Book(args) {
-  return (
-    <>
-      <h1>{args.name}</h1>
-      <img
-        src={args.imageUrl}
-        alt={args.name}
-        style={{ height: "100px", width: "75px" }}
-      />
-      <h2>Rs.{args.price}</h2>
-      <h3>Author {args.author}</h3>
-      <h4>Rating: {args.rating}</h4>
-    </>
-  );
-}
+import React from "react";
+
+const Book = (props) => {
+    return (
+        <div>
+            <h2>Name: {props.name}</h2>
+            <img
+                src={props.imageurl}
+                alt={props.name}
+                style={{ width: "150px", height: "200px" }}
+            />
+            <h3>Price: ${props.price}</h3>
+            <h3>Author: {props.author}</h3>
+            <h3>Rating: {props.rating}</h3>
+            <hr />
+        </div>
+    );
+};
+
+export default Book;
